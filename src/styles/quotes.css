@@ -1,0 +1,40 @@
+.quotes-container {
+  min-height: 100vh;
+  padding: 30px;
+  background-color: #f5f7fb;
+}
+
+.quotes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.quotes h1 {
+  margin-right: auto;
+}
+
+.quote-card {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.quote-card p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.quote-card h4 {
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}

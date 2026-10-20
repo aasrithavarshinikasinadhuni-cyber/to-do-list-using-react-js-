@@ -1,0 +1,159 @@
+.container {
+  min-height: 100vh;
+  padding: 30px;
+  background-color: #f5f7fb;
+}
+
+.Todo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.todo-header {
+  margin-bottom: 20px;
+}
+
+.form-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.todo-form input {
+  box-sizing: border-box;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.save-button {
+  background-color: green;
+  color: white;
+}
+
+.history-button {
+  background-color: #2563eb;
+  color: white;
+}
+
+.Logout-button {
+  background-color: #dc2626;
+  color: white;
+}
+
+.Link-button {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.container ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+}
+
+.container li {
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.container li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.todo-edit-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.todo-text {
+  color: #1f2937;
+  transition: color 150ms ease;
+}
+
+.todo-text.completed {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+}
+
+.todo-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-button,
+.delete-button,
+.save-edit-button,
+.cancel-edit-button {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+}
+
+.edit-button {
+  color: blue;
+}
+.edit-button:hover {
+  color: grey;
+}
+
+.save-edit-button {
+  color: green;
+}
+
+.save-edit-button:hover {
+  color: grey;
+}
+
+.cancel-edit-button {
+  color: #dc2626;
+}
+
+.cancel-edit-button:hover {
+  color: grey;
+}
+
+.delete-button {
+  color: red;
+}
+.delete-button:hover {
+  color: grey;
+}
+.todo-checkbox {
+  cursor: pointer;
+}

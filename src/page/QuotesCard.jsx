@@ -83,7 +83,6 @@ function QuotesPage() {
             quote.id !== id
         )
     );
-
     toast.success(
       "Quote deleted successfully"
     );

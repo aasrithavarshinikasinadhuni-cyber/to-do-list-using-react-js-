@@ -6,7 +6,9 @@
   align-items: center;
   gap: 25px;
   padding: 24px 16px;
-  background-color: #f5f7fb;
+  background: var(--animated-bg);
+  background-size: 300% 300%;
+  animation: bg-shift 16s ease infinite;
 }
 
 .welcome-header {
@@ -70,4 +72,36 @@
   text-align: center;
   font-size: 14px;
   color: #666;
+}
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: transparent;
+}
+
+.google-button {
+  width: 100% !important;
+  background-color: #f1f5f9;
+  color: #1f2937;
+  border: 0 !important;
+}
+
+.google-button:hover {
+  background-color: #f8fafc;
+}
+
+.google-button-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
 }

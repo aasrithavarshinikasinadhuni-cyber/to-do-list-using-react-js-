@@ -1,0 +1,94 @@
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  background: var(--animated-bg);
+  background-size: 300% 300%;
+  animation: bg-shift 16s ease infinite;
+}
+
+.profile-card {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.profile-back {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 14px !important;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.profile-identity h1 {
+  margin: 10px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.3px;
+}
+
+.profile-identity p {
+  color: #64748b;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.profile-provider {
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  background-color: #f8fafc;
+  border-radius: 12px;
+}
+
+.profile-stats strong {
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.profile-stats span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.profile-logout {
+  width: 100% !important;
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.profile-logout:hover {
+  background-color: #fee2e2;
+}

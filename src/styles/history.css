@@ -1,7 +1,9 @@
 .history-page {
   min-height: 100vh;
   padding: 30px;
-  background-color: #f5f7fb;
+  background: var(--animated-bg);
+  background-size: 300% 300%;
+  animation: bg-shift 16s ease infinite;
 }
 
 .history-header {
@@ -209,11 +211,16 @@
   background-color: none;
   color: green;
 }
+.restore-button:hover {
+  color: grey;
+}
 .permanent-delete-button {
   background-color: none;
   color: red;
 }
-
+.permanent-delete-button:hover {
+  color: grey;
+}
 .history-empty {
   display: flex;
   min-height: 260px;

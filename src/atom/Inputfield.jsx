@@ -5,6 +5,8 @@ function Inputfield({
   placeholder,
   onKeyDown,
   className,
+  disabled,
+  title,
 }) {
   const inputClassName = ['input-field', className].filter(Boolean).join(' ');
 
@@ -16,6 +18,8 @@ function Inputfield({
       placeholder={placeholder}
       onKeyDown={onKeyDown}
       className={inputClassName}
+      disabled={disabled}
+      title={title}
     />
   );
 }

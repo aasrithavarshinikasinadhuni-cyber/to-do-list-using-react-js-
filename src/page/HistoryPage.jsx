@@ -5,6 +5,7 @@ import Button from '../atom/Button';
 import Inputfield from '../atom/Inputfield';
 import { TodoContext } from '../context/TodoContextValue';
 import '../styles/history.css';
+import { formatDateTime, formatDueDate } from '../utils/formatDate';
 
 function HistoryPage() {
   const navigate = useNavigate();
@@ -142,9 +143,10 @@ function HistoryPage() {
                         {todo.completed ? 'Completed' : 'Pending'}
                       </span>
                       <span>{formatDeletedDate(todo.deletedAt)}</span>
+                      {todo.createdAt && <span>Saved {formatDateTime(todo.createdAt)}</span>}
+                      {todo.dueDate && <span>Due {formatDueDate(todo.dueDate, todo.dueTime)}</span>}
                     </div>
                   </div>
-
                   <div className="history-actions">
                     <Button
                       icon={<FaUndo />}
@@ -168,5 +170,4 @@ function HistoryPage() {
     </main>
   );
 }
-
 export default HistoryPage;

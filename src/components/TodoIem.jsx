@@ -1,22 +1,28 @@
 import { useContext, useState } from "react";
-import { FaEdit, FaTrash, FaCheck, FaTimes } from "react-icons/fa";
+import { FaEdit, FaTrash, FaCheck, FaTimes, FaRegClock, FaRegCalendarAlt } from "react-icons/fa";
 import { TodoContext } from "../context/TodoContextValue";
 import Checkbox from "../atom/Checkbox";
 import Button from "../atom/Button";
+import { formatDateTime, getDueLabel, getDueStatus } from "../utils/formatDate";
 import "../styles/todo.css";
 
 function TodoItem({ todo }) {
   const { deleteTodo, editTodo, toggleComplete } = useContext(TodoContext);
   const [isEditing, setIsEditing] = useState(false);
   const [editedText, setEditedText] = useState(todo.text);
+  const [editedDueDate, setEditedDueDate] = useState(todo.dueDate || "");
+  const [editedDueTime, setEditedDueTime] = useState(todo.dueTime || "");
+  const dueStatus = getDueStatus(todo);
 
   const handleStartEdit = () => {
     setEditedText(todo.text);
+    setEditedDueDate(todo.dueDate || "");
+    setEditedDueTime(todo.dueTime || "");
     setIsEditing(true);
   };
 
   const handleSaveEdit = () => {
-    const updated = editTodo(todo.id, editedText);
+    const updated = editTodo(todo.id, editedText, editedDueDate, editedDueTime);
     if (updated) {
       setIsEditing(false);
     }
@@ -37,6 +43,7 @@ function TodoItem({ todo }) {
         />
 
         {isEditing ? (
+          <div className="todo-edit-fields">
           <input
             type="text"
             value={editedText}
@@ -52,10 +59,44 @@ function TodoItem({ todo }) {
             className="todo-edit-input"
             autoFocus
           />
+          <div className="todo-edit-due">
+          <input
+            type="date"
+            value={editedDueDate}
+            onChange={(event) => setEditedDueDate(event.target.value)}
+            className="todo-edit-input todo-edit-date"
+            title="Due date"
+          />
+          <input
+            type="time"
+            value={editedDueTime}
+            onChange={(event) => setEditedDueTime(event.target.value)}
+            className="todo-edit-input todo-edit-time"
+            title={editedDueDate ? "Due time" : "Pick a due date first"}
+            disabled={!editedDueDate}
+          />
+          </div>
+          </div>
         ) : (
-          <span className={todo.completed ? "todo-text completed" : "todo-text"}>
-            {todo.text}
-          </span>
+          <div className="todo-content">
+            <span className={todo.completed ? "todo-text completed" : "todo-text"}>
+              {todo.text}
+            </span>
+            <div className="todo-meta">
+              {todo.dueDate && (
+                <span className={`due-badge ${dueStatus}`}>
+                  <FaRegCalendarAlt />
+                  {getDueLabel(todo, dueStatus)}
+                </span>
+              )}
+              {todo.createdAt && (
+                <span className="todo-due">
+                  <FaRegClock />
+                  Saved on {formatDateTime(todo.createdAt)}
+                </span>
+              )}
+            </div>
+          </div>
         )}
       </label>
 

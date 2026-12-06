@@ -3,12 +3,13 @@ import {
   useState
 } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 import { AuthContext } from "../context/AuthContextValue";
 
 import Inputfield from "../atom/Inputfield";
 import Button from "../atom/Button";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 
 import { toast } from "react-toastify";
 
@@ -27,7 +28,7 @@ function Login() {
   const [showPassword, setShowPassword] =
     useState(false);
 
-  const { login } =
+  const { login, isAuthenticated } =
     useContext(AuthContext);
 
   const navigate = useNavigate();
@@ -58,12 +59,16 @@ function Login() {
     }
 
     if (login(normalizedEmail, normalizedPassword)) {
-      navigate("/");
+      navigate("/welcome");
       toast.success("Login successfully");
       return;
     }
 
     toast.error("Incorrect email or password");
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/welcome" replace />;
   }
 
   return (
@@ -137,6 +142,12 @@ function Login() {
           type="submit"
           text="Log In"
         />
+
+        <div className="login-divider">
+          <span>or</span>
+        </div>
+
+        <GoogleLoginButton />
 
         <p className="login-Help">
           Demo:{" "}

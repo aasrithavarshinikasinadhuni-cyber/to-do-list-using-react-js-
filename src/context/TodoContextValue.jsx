@@ -1,18 +1,51 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { AuthContext } from './AuthContextValue';
 
 export const TodoContext = createContext(null);
 
-const starterTodos = [
-  { id: 1, text: 'Plan daily tasks', completed: false },
-  { id: 2, text: 'Review project status', completed: true },
-];
+// Each account keeps its own tasks and history, saved under its email.
+const getStorageKey = (user) => (user?.email ? `todo-data:${user.email.toLowerCase()}` : null);
 
+function readSavedData(storageKey) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    return {
+      todos: Array.isArray(saved?.todos) ? saved.todos : [],
+      history: Array.isArray(saved?.history) ? saved.history : [],
+    };
+  } catch {
+    return { todos: [], history: [] };
+  }
+}
+
+// Remounts the store whenever the signed-in account changes, so one account's
+// list is never shown to another.
 export function TodoProvider({ children }) {
-  const [todos, setTodos] = useState(starterTodos);
+  const { user } = useContext(AuthContext);
+  const storageKey = getStorageKey(user);
+
+  return (
+    <TodoStore key={storageKey ?? 'signed-out'} storageKey={storageKey}>
+      {children}
+    </TodoStore>
+  );
+}
+
+function TodoStore({ children, storageKey }) {
+  const [savedData] = useState(() => (storageKey ? readSavedData(storageKey) : { todos: [], history: [] }));
+  const [todos, setTodos] = useState(savedData.todos);
   const [task, setTask] = useState('');
-  const [history, setHistory] = useState([]);
+  const [dueDate, setDueDate] = useState('');
+  const [dueTime, setDueTime] = useState('');
+  const [history, setHistory] = useState(savedData.history);
+
+  useEffect(() => {
+    if (storageKey) {
+      localStorage.setItem(storageKey, JSON.stringify({ todos, history }));
+    }
+  }, [storageKey, todos, history]);
 
   const isDuplicateTask = (text, exceptId) => {
     const normalizedText = text.trim().toLocaleLowerCase();
@@ -39,10 +72,15 @@ export function TodoProvider({ children }) {
         id: Date.now(),
         text: trimmedTask,
         completed: false,
+        createdAt: new Date().toISOString(),
+        dueDate,
+        dueTime: dueDate ? dueTime : '',
       },
       ...currentTodos,
     ]);
     setTask('');
+    setDueDate('');
+    setDueTime('');
     toast.success('Task added successfully.');
   };
 
@@ -58,7 +96,7 @@ export function TodoProvider({ children }) {
     toast.info('Task moved to history.');
   };
 
-  const editTodo = (id, newText) => {
+  const editTodo = (id, newText, newDueDate = '', newDueTime = '') => {
     const selectedTodo = todos.find((todo) => todo.id === id);
 
     if (!selectedTodo) {
@@ -77,7 +115,7 @@ export function TodoProvider({ children }) {
     }
 
     setTodos((currentTodos) =>
-      currentTodos.map((todo) => (todo.id === id ? { ...todo, text: trimmedValue } : todo))
+      currentTodos.map((todo) => (todo.id === id ? { ...todo, text: trimmedValue, dueDate: newDueDate, dueTime: newDueDate ? newDueTime : '' } : todo))
     );
     toast.success('Task updated.');
     return true;
@@ -110,6 +148,10 @@ export function TodoProvider({ children }) {
   const value = {
     task,
     setTask,
+    dueDate,
+    setDueDate,
+    dueTime,
+    setDueTime,
     todos,
     history,
     addTodo,

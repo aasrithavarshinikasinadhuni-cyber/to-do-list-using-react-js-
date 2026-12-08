@@ -16,7 +16,7 @@ function App() {
     <AuthProvider>
       <ToastContainer position="top-right" autoClose={2000} />
       <TodoProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<ProtectedRoute><TodoPage /></ProtectedRoute>} />
